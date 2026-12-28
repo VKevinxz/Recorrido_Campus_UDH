@@ -2,7 +2,7 @@
 import { PAB, mundo, local, suelo, H } from './plan.js'; import { pisosEn, enHuella, HP, DN } from './pabellon.js';
 const w = (id, u, v) => mundo(PAB[id - 1], u, v); const A = [265.5, -245], ca = Math.cos(22.4 * Math.PI / 180), sa = Math.sin(22.4 * Math.PI / 180), pt = (u, v) => [A[0] + u * ca - v * sa, A[1] + u * sa + v * ca];
 // altura pisable en (x,y) más cercana a la altura previa; null = bloqueado
-export function pisar(x, y, prev, sube = .62, baja = 1.1) {
+export function pisar(x, y, prev, sube = .45, baja = .45) {
   let c = null; for (const p of PAB) { const [u, v] = local(p, x, y); if (Math.abs(u) > 45 || Math.abs(v) > 14.5) continue; const L = pisosEn(p, u, v), dentro = enHuella(p, u, v); for (const h of L) if (h - prev < sube && prev - h < baja && (c === null || Math.abs(h - prev) < Math.abs(c - prev))) c = h; if (dentro) return c; if (c !== null && (Math.abs(u) > 20.9 || v < -4)) { const s = suelo(x, y); return s > c && s - prev < sube ? s : c; } }
   const s = suelo(x, y); if (c !== null) return Math.abs(c - prev) < Math.abs(s - prev) ? c : s; return s - prev < sube && prev - s < baja ? s : null;
 }

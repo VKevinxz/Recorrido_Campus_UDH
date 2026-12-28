@@ -42,6 +42,7 @@ export class Geo {
     const A = new T.Vector3(...a), B = new T.Vector3(...b), d = B.clone().sub(A).normalize(), h = Math.abs(d.y) > .95 ? new T.Vector3(1, 0, 0) : new T.Vector3(0, 1, 0), x = h.cross(d).normalize(), y = d.clone().cross(x);
     const P = (c, i, r) => { const an = (i + .5) / lados * Math.PI * 2; return c.clone().addScaledVector(x, Math.cos(an) * r).addScaledVector(y, Math.sin(an) * r).toArray(); };
     for (let i = 0; i < lados; i++) this.q(mat, P(A, i, r), P(A, i + 1, r), P(B, i + 1, r2), P(B, i, r2));
+    if (r >= .02) for (let i = 1; i < lados - 1; i++) { this.tri(mat, P(A, 0, r), P(A, i + 1, r), P(A, i, r)); this.tri(mat, P(B, 0, r2), P(B, i, r2), P(B, i + 1, r2)); } // tapas: sin ellas el tubo se ve hueco
   }
   cil(mat, x, y0, z, r0, r1, y1, n = 16, tapa = true) {
     const P = (i, r, y) => { const a = i / n * Math.PI * 2; return [x + Math.cos(a) * r, y, z - Math.sin(a) * r]; };

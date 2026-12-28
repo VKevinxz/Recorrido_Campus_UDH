@@ -179,6 +179,44 @@ Se compararon los siete edificios, vistos desde arriba y sin techo, con el video
 - **Escaleras interiores:** pasamanos de madera a ambos lados de cada tramo, remate azul sobre el murete central, canto negro y amarillo, banda central azul y zócalo escalonado (video 25:41 a 26:34; en el 7, 7:50 y 9:25). El código del pasamanos existía, pero un comentario lo anulaba. En los Edificios 1, 3, 4, 5 y 6 se **supone** el mismo acabado.
 - **Losetas azules:** se aclararon según el color medido en el video.
 
+### Lado sur del Edificio 2 y portón posterior (diez fotos del 28/12/2026)
+
+Las fotos se tomaron desde el 5.º piso del Edificio 2: unas por la ventana sur y otras desde el balcón oeste. Se calculó la posición de la cámara en nueve de ellas y, con eso, la ubicación en planta de lo que muestran. El error típico es de 1 a 2 m, mayor en lo que está lejos.
+
+| Zona | Qué había en el 3D | Qué hay ahora |
+|---|---|---|
+| Entre el Edificio 2 y el muro | Césped plano con árboles al azar | Talud con seto, letras sembradas, escalera de diez pasos, terraza, casa baja de techo de fibrocemento, techo rojo curvo y subestación |
+| Hacia la plaza | La plaza invadía la terraza | Rampa larga, escalera y segunda rampa, jardín triangular con arbolitos podados y pérgola circular roja |
+| Muro perimétrico | Un solo muro crema | Cuatro tramos: crema con celeste, paños lila entre postes, tablas y adobe con marcos negros |
+| Portón posterior | No existía | Reja, hoja corrediza negra, viga con alambre, caseta de techo naranja, vallas y flechas |
+| Al otro lado | Prado | Vía de grava, lote con escombros, tunas y ruina de adobe, construcción de techo azul, playa de estacionamiento con cerco celeste y comercio blanco |
+| Piso entre los Edificios 2 y 3 | Adoquín liso y un mural | Círculo "S", mural de odontología completo, globo de bienvenida, mural grande, franja celeste y borde en zigzag |
+
+Los cuatro murales nuevos salen de las propias fotos, enderezadas. Las construcciones vecinas que aparecen en las fotos se ven en los dos entornos, Natural y Real.
+
+Supuestos: las letras del talud están gastadas. Se lee "UNIVERSIDAD" a un lado de la escalera y, con menos seguridad, "HUÁNUCO LA ESPERANZA" al otro. Las caras que las fotos no muestran (sur de la casa, espaldas de la caseta y la subestación) y las alturas son estimadas. No se copiaron personas, vehículos ni placas.
+
+### Huecos y remates (auditoría del 28/12/2026)
+
+Se recorrió todo lo pisable de los siete edificios y del exterior con un detector que mira en cuatro direcciones y marca cada cara vista por detrás, es decir, cada pared que en pantalla desaparece. Después se comparó antes y después desde los mismos puntos: `revision/Huecos y remates antes y despues.jpg`.
+
+| Dónde | Qué fallaba | Qué hay ahora |
+|---|---|---|
+| Bajo la escalera de planta baja, 7 edificios | El muro de cierre solo existía por fuera: desde dentro se veía el jardín | Muro con zócalo también por dentro |
+| Escaleras, todos los pisos | Rendijas con cielo entre tramos, descansos y losas; filos celestes que atravesaban el muro | Losas con canto cerrado y pilares sin filo interior |
+| Volumen de la escalera oeste | Quedaba a 10 o 20 cm de la fachada | Llega hasta la fachada |
+| Edificio 5, receso del ascensor | Sin piso, sin baranda en los pisos altos y con la torre hueca; la rampa acababa en un vidrio | Vestíbulo con piso y entrada por la rampa, frente de ascensor en cada piso y baranda |
+| Fachadas plegadas y último piso | Pilares, vigas del techo y paño del receso del Edificio 7 abiertos por un lado | Cerrados |
+| Lado sur | Hueco triangular junto a la escalera de la plaza, muros que no se tocaban, bases en el aire y césped fuera del murete | Muros unidos y enterrados; piso recortado al muro |
+| Viguetas de los corredores | Extremo abierto donde nace la escalera | Con testa |
+| Casas bajas y muro perimétrico | Techos sin cara inferior y separados del muro, hastiales y franja celeste abiertos | Techos con espesor apoyados en el muro, hastiales y franja cerrados |
+| Barandas | Tubos huecos en los extremos | Con tapa |
+| Al caminar | Se atravesaban las casas, la columna del receso y las barandas de rampas y gradas, y la cámara se metía en la fachada | Son sólidas; la cámara guarda 36 cm con la fachada |
+
+El detector pasó de 1558 grupos de caras vistas por detrás dentro y junto a los edificios a 132, que son líneas finas en aristas y ranuras de los antepechos. En el exterior pasó de 257 celdas a 1. No queda ningún muro con la base en el aire, y los saltos bruscos de altura al caminar bajaron de 125 a 10, todos de unos 40 cm en dos bordillos.
+
+Supuestos: los videos no muestran qué hay bajo el segundo tramo de la escalera ni el frente del ascensor del Edificio 5. El cierre, las puertas, la baranda y la entrada abierta son una solución razonable, no una copia.
+
 ### Entorno
 
 - **Natural (por defecto):** sin casas. Prados, arboledas y matorral, con cerros en verde de temporada de lluvias; la roca asoma en lo alto y en lo empinado. Es una versión embellecida, no el aspecto actual.
@@ -221,6 +259,8 @@ De 364 ambientes, 22 están confirmados, 5 tienen referencia de piso y 337 son s
 - 14 vistas comparadas con su fotograma real. Están en el botón **Comparar con foto real**.
 - La vista Edificios se probó con clics en el edificio, su etiqueta, el plano y el buscador, en escritorio y tamaño de celular. Abrir 117 pisos seguidos no acumuló memoria.
 - Tamaño de celular, vertical y horizontal, con palanca táctil: **simulado en el navegador, no en un teléfono físico**.
+- Lado sur y portón: siete caminatas nuevas (escaleras, rampas, calle, caseta y murales) pasan de ida y vuelta, y no se atraviesan el muro, la casa, la subestación, la caseta ni el portón. Las 70 caminatas y los 41 pisos anteriores seguían bien, el recorrido guiado no roza nada y en ultra a 1920 × 1080 se mantienen 75 fps en este equipo.
+- Tras cerrar huecos y remates: 72 caminatas de ida y vuelta, 41 pisos, 0 fachadas y 0 casas atravesadas, y recorrido guiado sin bloqueos ni choques.
 
 ## 8. Límites
 
@@ -228,6 +268,7 @@ De 364 ambientes, 22 están confirmados, 5 tienen referencia de piso y 337 son s
 - Las alturas y medidas interiores se estimaron de los videos. No sirve como plano técnico.
 - Los videos no entran en las aulas. El mobiliario del corte es ilustrativo, y a pie las aulas siguen cerradas.
 - El semisótano se dibuja a nivel del suelo para que el terreno no lo tape.
+- El lado sur y el portón posterior se midieron sobre fotos: margen de 1 a 2 m, y más en lo que queda al otro lado de la vía.
 - En el entorno Real, las casas del barrio son genéricas, puestas sobre calles reales.
 - No hay personas en la escena 3D ni placas en los vehículos. En la foto real del portón se ven personas lejanas, sin rasgos reconocibles.
 
