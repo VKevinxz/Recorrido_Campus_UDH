@@ -1,0 +1,65 @@
+/* Design system del Campus UDH · 1 de 2: tokens.
+   Origen: copiloto2-frontend/src/styles/tailwind.css y themes.css. Los primitivos --udh-* tienen los mismos valores que allí.
+   Regla: la interfaz usa solo los tokens semánticos (sección 2) y las escalas (sección 3), nunca un color suelto. */
+
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 200 800; src: url(../fuentes/jakarta.woff2) format('woff2'); font-display: swap; }
+
+/* 1. Primitivos ------------------------------------------------------- */
+:root {
+  --udh-teal-50: #f0fffe; --udh-teal-100: #ccfbf1; --udh-teal-200: #99f6e4; --udh-teal-300: #5eead4; --udh-teal-400: #3bac90;
+  --udh-teal-600: #0d9488; --udh-teal-700: #0f766e; --udh-teal-800: #115e59; --udh-teal-900: #134e4a;
+  --udh-gold-50: #fefce8; --udh-gold-100: #fef3c7; --udh-gold-300: #fcd34d; --udh-gold-400: #e9ce7d; --udh-gold-700: #8a5a00;
+  --udh-navy: #011b4b;
+  --udh-dark-50: #f9fafb; --udh-dark-100: #f3f4f6; --udh-dark-200: #e5e7eb; --udh-dark-300: #d1d5db; --udh-dark-400: #9ca3af;
+  --udh-dark-500: #6b7280; --udh-dark-600: #4b5563; --udh-dark-700: #374151; --udh-dark-800: #2a3443; --udh-dark-900: #1f2937; --udh-dark-950: #030712;
+}
+
+/* 2. Semánticos ------------------------------------------------------- */
+:root {
+  color-scheme: light;
+  --color-superficie: #fff;                    /* paneles, tarjetas y barra */
+  --color-suave: var(--udh-dark-100);          /* controles en reposo, zonas internas */
+  --color-suave-2: var(--udh-dark-200);        /* controles al pasar el puntero */
+  --color-titulo: var(--udh-navy);
+  --color-texto: var(--udh-dark-900);
+  --color-texto-2: var(--udh-dark-600);        /* apoyo; 4,5:1 también sobre --color-suave */
+  --color-linea: color-mix(in srgb, var(--udh-dark-900) 11%, transparent);
+  --color-control: #7b8494;                    /* borde de campos, 3:1 */
+  --color-acento: var(--udh-teal-700);         /* copiloto usa teal-500 con blanco (2,8:1); aquí teal-700 (5,5:1) */
+  --color-acento-2: var(--udh-teal-800);
+  --color-sobre-acento: #fff;
+  --color-enlace: var(--udh-teal-700);
+  --color-tinte: color-mix(in srgb, var(--udh-teal-400) 13%, #fff);   /* elegido */
+  --color-foco: var(--udh-teal-600);
+  --color-pista: var(--udh-dark-300);
+  --color-portada: #e9f4f2;                    /* fondo de la pantalla de carga */
+  --color-exito: #1f6f63;   --color-exito-fondo: color-mix(in srgb, var(--udh-teal-400) 15%, #fff);
+  --color-aviso: #8a5a00;   --color-aviso-fondo: color-mix(in srgb, #d99a06 15%, #fff);
+  --color-neutro: var(--udh-dark-600); --color-neutro-fondo: var(--udh-dark-100);
+  --plano-fondo: #e6ebe9; --plano-campus: #f7f8f6; --plano-verde: #b9d3a6; --plano-cancha: #8dbb78; --plano-via: #fff; --plano-ruta: #0f766e; --plano-edificio: #011b4b; --plano-numero: #fff; --plano-tu: #d1690a;
+}
+[data-tema=oscuro] {
+  color-scheme: dark;
+  --color-superficie: var(--udh-dark-900); --color-suave: var(--udh-dark-800); --color-suave-2: var(--udh-dark-700);
+  --color-titulo: #f9fafb; --color-texto: var(--udh-dark-200); --color-texto-2: #b6bdc8;
+  --color-linea: color-mix(in srgb, #fff 13%, transparent); --color-control: #8791a1;
+  --color-acento: var(--udh-teal-400); --color-acento-2: #55c2a7; --color-sobre-acento: var(--udh-dark-950);
+  --color-enlace: var(--udh-teal-300); --color-tinte: color-mix(in srgb, var(--udh-teal-400) 24%, var(--udh-dark-900)); --color-foco: var(--udh-teal-300); --color-pista: #4b5563; --color-portada: #0c1a2b;
+  --color-exito: #7ee0cc; --color-exito-fondo: color-mix(in srgb, var(--udh-teal-400) 22%, var(--udh-dark-900));
+  --color-aviso: #fcd34d; --color-aviso-fondo: color-mix(in srgb, #d99a06 22%, var(--udh-dark-900));
+  --color-neutro: var(--udh-dark-300); --color-neutro-fondo: var(--udh-dark-700);
+  --plano-fondo: #17202c; --plano-campus: #263342; --plano-verde: #2f5a4c; --plano-cancha: #3d7a5c; --plano-via: #4a5768; --plano-ruta: #5eead4; --plano-edificio: #cfe0ee; --plano-numero: #011b4b; --plano-tu: #fcb045;
+}
+
+/* 3. Escalas ---------------------------------------------------------- */
+:root {
+  --letra: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --t-1: 12px; --t-2: 13px; --t-3: 14px; --t-4: 16px; --t-5: 20px; --t-6: 24px; --t-7: clamp(30px, 3.4vw, 40px);
+  --e-1: 4px; --e-2: 8px; --e-3: 12px; --e-4: 16px; --e-5: 24px; --e-6: 32px;
+  --r-1: 8px; --r-2: 11px; --r-3: 16px; --r-4: 24px; --r-pastilla: 999px;
+  --alto: 40px; --alto-tactil: 44px;
+  --sombra-1: 0 1px 2px rgb(15 35 48 / .08), 0 6px 20px -8px rgb(15 35 48 / .28);
+  --sombra-2: 0 2px 5px rgb(15 35 48 / .06), 0 18px 40px -16px rgb(15 35 48 / .45);
+  --mov-1: 180ms cubic-bezier(.4, 0, .2, 1); --mov-2: 450ms cubic-bezier(.22, 1, .36, 1);
+}
+@media (pointer: coarse) { :root { --alto: 44px; } }

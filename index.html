@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><meta name="description" content="Recorrido 3D por el campus La Esperanza de la Universidad de Huánuco: siete pabellones, plaza de ingreso, vía interna y cancha."><title>Campus UDH en 3D</title></head>
+<body>
+<canvas id="c" tabindex="0" aria-label="Vista 3D del campus"></canvas>
+<div id="foco" aria-hidden="true"></div>
+<div id="rotulos" aria-hidden="true"></div>
+
+<header id="cabecera">
+  <button id="marca" class="flota" title="Volver al inicio"><img data-escudo alt="" width="33" height="40"><span class="mt"><b>Campus UDH</b><small>La Esperanza, Huánuco</small></span><span class="oculto">Volver al inicio</span></button>
+  <nav id="modos" class="flota grupo" aria-label="Modo de visita"><button data-m="tour"><i data-ic="route"></i>Recorrido</button><button data-m="pie"><i data-ic="footprints"></i>Caminar</button><button data-m="aire"><i data-ic="rotate-3d"></i><span>Vista aérea</span></button><button id="bedi" aria-pressed="false"><i data-ic="building-2"></i>Edificios</button></nav>
+  <button id="bmas" class="boton boton--icono flota" aria-label="Más opciones" aria-expanded="false" aria-controls="extra"><i data-ic="ellipsis"></i></button>
+  <div id="extra" class="flota"><button id="bcam" class="boton boton--tenue" aria-label="Tomar foto" title="Tomar foto"><i data-ic="camera"></i><span>Foto</span></button><button id="bfoto" class="boton boton--tenue" aria-label="Comparar con foto real" title="Comparar con foto real" aria-pressed="false"><i data-ic="images"></i><span>Comparar</span></button><button id="bayu" class="boton boton--tenue" aria-label="Ayuda" title="Ayuda" aria-expanded="false"><i data-ic="circle-help"></i><span>Ayuda</span></button><button id="bopc" class="boton boton--tenue" aria-label="Opciones" title="Opciones" aria-expanded="false"><i data-ic="settings-2"></i><span>Opciones</span></button><button id="btema" class="boton boton--tenue" title="Cambiar tema"></button></div>
+</header>
+
+<aside id="mapa" class="panel"><canvas id="mm" width="440" height="440" role="img" aria-label="Plano del campus con tu posición"></canvas><p id="mmt" class="apoyo">Haz clic en el plano para ir ahí</p></aside>
+
+<section id="tour" class="panel" aria-label="Controles del recorrido">
+  <div class="cab"><h2 id="ct"></h2><span id="cn" class="apoyo"></span></div><p id="cd"></p>
+  <div id="pista"><div id="av"></div><input id="barra" type="range" min="0" max="1000" value="0" aria-label="Avance del recorrido"></div>
+  <div class="fila"><button id="ant" class="boton boton--icono" aria-label="Parada anterior" title="Parada anterior"><i data-ic="skip-back"></i></button><button id="play" class="boton boton--primario"></button><button id="sig" class="boton boton--icono" aria-label="Parada siguiente" title="Parada siguiente"><i data-ic="skip-forward"></i></button><button id="vel" class="boton boton--icono" aria-label="Velocidad 1×" title="Velocidad">1×</button><button id="lista" class="boton" aria-expanded="false"><i data-ic="list"></i>Paradas</button></div>
+  <ol id="paradas" class="filas" hidden></ol>
+</section>
+
+<section id="ayuda" class="panel" hidden aria-label="Ayuda"><img id="yi" alt="" width="84" height="84"><div><h2 id="yt"></h2><div id="yc"></div><button id="yx" class="boton">Entendido</button></div></section>
+<div id="amb"></div>
+<section id="edi" class="panel" hidden aria-label="Edificios y ambientes"><div id="ec"></div></section>
+<button id="chip" class="boton boton--primario" hidden></button>
+<div id="tacto" hidden><div id="palanca"><i></i></div></div>
+<p id="aviso" class="aviso" role="status" aria-live="polite"></p>
+
+<section id="opc" class="panel" hidden aria-label="Opciones">
+  <div class="cab"><h2>Opciones</h2><button id="ox" class="boton boton--icono boton--tenue" aria-label="Cerrar opciones" title="Cerrar"><i data-ic="x"></i></button></div>
+  <label class="campo">Hora del día <output id="oh"></output><input id="hora" type="range" min="6.5" max="17.5" step="0.25"></label><div class="horas"><button class="boton" data-h="6.75">Amanecer</button><button class="boton" data-h="13.5">Mediodía</button><button class="boton" data-h="17.25">Atardecer</button></div>
+  <label class="campo">Entorno<select id="ent" class="entrada"><option value="natural">Natural, sin casas</option><option value="real">Real, con el barrio</option></select></label>
+  <label class="campo">Al moverte<select id="flu" class="entrada"><option value="60">Mantener fluido (recomendado)</option><option value="max">Mantener el máximo detalle</option></select></label>
+  <label class="campo">Calidad de imagen<select id="cal" class="entrada"><option value="auto">Automática</option><option value="ultra">Ultra</option><option value="alta">Alta</option><option value="media">Media</option><option value="baja">Ligera</option></select><small>Al aplicarla, la vista se vuelve a cargar y regresas al mismo lugar.</small></label><button id="calok" class="boton boton--primario boton--ancho" hidden><i data-ic="rotate-cw"></i>Aplicar y volver a cargar</button>
+  <label class="campo campo--marca"><input id="gra" type="checkbox">Grano de película<small id="grn"></small></label>
+  <details><summary>Detalles técnicos</summary><p id="est" class="apoyo"></p></details>
+  <p class="apoyo">Plano: © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL). Imagen lejana: <a href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless</a> de EOX (CC BY 4.0, datos Copernicus Sentinel modificados). Relieve: Terrain Tiles en AWS. Fotos y murales: videos del campus, diciembre de 2026.</p>
+</section>
+
+<section id="comp" class="panel" hidden aria-label="Comparación con foto real"><div class="cab"><h2 id="ft"></h2><button id="fx" class="boton boton--icono boton--tenue" aria-label="Cerrar comparación" title="Cerrar"><i data-ic="x"></i></button></div><img id="fi" alt=""><div class="fila"><button id="fa" class="boton">Anterior</button><span id="fn" class="apoyo"></span><button id="fs" class="boton">Siguiente</button></div></section>
+
+<section id="camara" class="panel" hidden aria-label="Cámara de fotos"><div class="cab"><h2>Tomar foto</h2><button id="cx" class="boton boton--icono boton--tenue" aria-label="Cerrar cámara" title="Cerrar"><i data-ic="x"></i></button></div><p class="apoyo">Haz clic en lo que quieras enfocar y arrastra para encuadrar.</p><label class="campo">Desenfoque del fondo<input id="cap" type="range" min="0" max="10" step="0.5" value="4"></label><label class="campo">Zoom <output id="czo"></output><input id="cz" type="range" min="18" max="135" step="1" value="24"></label><label class="campo">Luz<input id="cl" type="range" min="-1.5" max="1.5" step="0.1" value="0"></label><label class="campo campo--marca"><input id="cg" type="checkbox">Grano de película</label><button id="cs" class="boton boton--primario boton--ancho"><i data-ic="download"></i>Guardar imagen</button><p id="ce" class="apoyo" role="status"></p></section>
+
+<section id="gpu" class="panel" hidden aria-label="Rendimiento"><h2>Puedes verlo mejor</h2><p>El navegador está usando la gráfica integrada (<b id="gn"></b>). Si tu equipo tiene una tarjeta NVIDIA o AMD, en Windows abre Configuración, Sistema, Pantalla, Gráficos, elige tu navegador y marca Alto rendimiento. Luego reinícialo.</p><button id="gx" class="boton">Entendido</button></section>
+
+<main id="inicio"><div class="hoja panel">
+  <span id="logo" role="img" aria-label="Universidad de Huánuco"></span>
+  <h1>Campus UDH en 3D</h1><p>Recorre la ciudad universitaria de La Esperanza: siete edificios, la plaza y los murales, reconstruidos a partir de videos de diciembre de 2026.</p>
+  <div id="avance"><div class="av-t"><b id="cm" role="status">Dibujando el plano</b><span id="cp" aria-hidden="true">0 %</span></div><div id="cbarra" class="avance" role="progressbar" aria-label="Carga del campus" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="cb"></i></div><p id="elige" role="status">Elige cómo empezar y entrarás apenas termine.</p><p id="tarda" hidden>Está tardando más de lo normal. <button id="ligera">Probar con calidad ligera</button></p></div>
+  <div id="fallo" class="fallo" hidden></div>
+  <div id="ini"><button class="boton boton--primario" data-m="tour"><i data-ic="play"></i>Iniciar recorrido guiado</button><button class="eleccion" data-m="pie"><img data-il="modo-caminar" alt=""><b>Caminar</b><span>Ve por donde quieras</span></button><button class="eleccion" data-m="aire"><img data-il="modo-aerea" alt=""><b>Vista aérea</b><span>Mira todo el campus</span></button><button class="eleccion" id="iedi"><img data-il="modo-edificios" alt=""><b>Edificios</b><span>Busca aulas y oficinas</span></button></div>
+</div><div id="maqueta" aria-hidden="true"><div><img alt=""><img alt=""><img alt=""><img alt=""></div><p id="mp"></p></div></main>
+<script type="module" src="/src/entrada.js"></script></body></html>

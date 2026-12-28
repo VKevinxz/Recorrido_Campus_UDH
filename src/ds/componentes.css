@@ -1,0 +1,78 @@
+/* Design system del Campus UDH · 2 de 2: componentes. Cada clase se ve en design-system.html. */
+@import './tokens.css';
+
+*, ::before, ::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; color: var(--color-texto); font: 400 var(--t-3)/1.5 var(--letra); -webkit-tap-highlight-color: transparent; }
+h1, h2, h3 { margin: 0; color: var(--color-titulo); font-weight: 700; line-height: 1.2; letter-spacing: -.015em; text-wrap: balance; }
+h2 { font-size: var(--t-5); } p { margin: 0; text-wrap: pretty; } a { color: var(--color-enlace); }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+:focus-visible { outline: 2px solid var(--color-foco); outline-offset: 2px; } h2:focus { outline: 0; }
+.ico { flex: none; display: block; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* solo para lectores de pantalla */
+
+/* Botón: neutro por defecto; --primario (uno por panel), --tenue (sin fondo), --icono (cuadrado, exige aria-label) */
+.boton { display: inline-flex; align-items: center; justify-content: center; gap: var(--e-2); min-height: var(--alto); padding: 0 14px; border-radius: var(--r-2); background: var(--color-suave); color: var(--color-texto); font-size: var(--t-3); font-weight: 600; line-height: 1.2; white-space: nowrap; transition: background-color var(--mov-1), color var(--mov-1); }
+.boton:hover { background: var(--color-suave-2); } .boton:active { transform: translateY(1px); }
+.boton:disabled { opacity: .5; cursor: not-allowed; }
+.boton--primario { background: var(--color-acento); color: var(--color-sobre-acento); } .boton--primario:hover { background: var(--color-acento-2); }
+.boton--tenue { background: transparent; } .boton--tenue:hover { background: var(--color-suave); }
+.boton--icono { width: var(--alto); padding: 0; flex: none; } .boton--ancho { width: 100%; }
+.boton:is([aria-expanded=true], [aria-pressed=true]) { background: var(--color-tinte); color: var(--color-enlace); }
+
+/* Grupo de opciones excluyentes: modos de visita y pisos */
+.grupo { display: flex; gap: 2px; padding: var(--e-1); border-radius: var(--r-3); background: var(--color-suave); }
+.grupo > button { flex: 1; display: flex; align-items: center; justify-content: center; gap: var(--e-2); min-height: var(--alto); padding: 0 var(--e-3); border-radius: var(--r-2); font-size: var(--t-3); font-weight: 600; color: var(--color-texto-2); white-space: nowrap; transition: background-color var(--mov-1), color var(--mov-1); }
+.grupo > button:hover { background: var(--color-suave-2); color: var(--color-texto); }
+.grupo > button[aria-pressed=true] { background: var(--color-acento); color: var(--color-sobre-acento); }
+
+/* Panel y encabezado de panel */
+.panel { background: var(--color-superficie); border-radius: var(--r-3); padding: var(--e-4); box-shadow: var(--sombra-2); }
+.cab { display: flex; justify-content: space-between; align-items: center; gap: var(--e-3); min-height: var(--alto); }
+.apoyo { color: var(--color-texto-2); font-size: var(--t-2); } .apoyo a { color: var(--color-enlace); }
+
+/* Pastilla de estado: punto y texto, como en copiloto. El color nunca va solo. */
+.pastilla { display: inline-flex; align-items: center; gap: 6px; flex: none; padding: 3px 9px; border-radius: var(--r-pastilla); font-size: var(--t-1); font-weight: 600; line-height: 1.4; white-space: nowrap; background: var(--color-neutro-fondo); color: var(--color-neutro); }
+.pastilla::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.pastilla--c { background: var(--color-exito-fondo); color: var(--color-exito); } .pastilla--r { background: var(--color-aviso-fondo); color: var(--color-aviso); }
+
+/* Ficha de tipo de ambiente: color del piso en 3D más icono */
+.ficha { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: var(--r-1); color: var(--udh-navy); background: var(--tipo, var(--udh-dark-300)); }
+.ficha--s { width: 20px; height: 20px; border-radius: 5px; }
+
+/* Lista de filas pulsables */
+.filas { list-style: none; margin: 0; padding: 0; }
+.fila-b { display: flex; align-items: center; gap: var(--e-3); width: 100%; min-height: 48px; padding: var(--e-2); border-radius: var(--r-2); font-weight: 500; line-height: 1.3; transition: background-color var(--mov-1); }
+.fila-b:hover { background: var(--color-suave); } .fila-b[aria-expanded=true], .fila-b[aria-current=true] { background: var(--color-tinte); }
+.fila-b:focus-visible { outline-offset: -2px; }
+.fila-b > .cuerpo { flex: 1; min-width: 0; } .fila-b small { display: block; font-size: var(--t-1); font-weight: 400; color: var(--color-texto-2); }
+.numero { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: var(--r-2); background: var(--color-tinte); color: var(--color-enlace); font-size: var(--t-4); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* Campos */
+.campo { display: block; font-size: var(--t-3); font-weight: 600; } .campo > small { display: block; margin-top: 6px; font-size: var(--t-1); font-weight: 400; color: var(--color-texto-2); } .campo output { float: right; font-variant-numeric: tabular-nums; color: var(--color-texto-2); }
+.entrada { display: block; width: 100%; min-height: var(--alto); margin-top: 6px; padding: 0 var(--e-3); border: 1px solid var(--color-control); border-radius: var(--r-2); background: var(--color-superficie); color: var(--color-texto); font: 500 var(--t-3)/1.3 var(--letra); }
+.entrada::placeholder { color: var(--color-texto-2); opacity: 1; }
+.campo--marca { display: flex; align-items: center; gap: 10px; min-height: var(--alto); } .campo--marca input { width: 20px; height: 20px; margin: 0; flex: none; }
+input { accent-color: var(--color-acento); } input[type=range] { display: block; width: 100%; min-height: var(--alto); margin: 0; cursor: pointer; }
+.buscador { position: relative; display: block; } .buscador .ico { position: absolute; left: 12px; bottom: calc(var(--alto) / 2 - 9px); color: var(--color-texto-2); pointer-events: none; } .buscador .entrada { padding-left: 38px; background: var(--color-suave); }
+
+/* Aviso breve (role=status) */
+.aviso { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: var(--r-2); background: var(--color-superficie); color: var(--color-texto); font-weight: 500; box-shadow: var(--sombra-2); } .aviso .ico { color: var(--color-enlace); } .aviso .boton { pointer-events: auto; margin: -4px -8px -4px 0; }
+
+/* Estado vacío */
+.vacio { display: grid; justify-items: center; gap: var(--e-2); padding: var(--e-5) var(--e-3); text-align: center; } .vacio img { width: 132px; height: 132px; } .vacio b { font-size: var(--t-4); color: var(--color-titulo); }
+
+/* Avance de carga: el <i> se mueve con «transform» para que no se detenga aunque la página esté ocupada */
+.avance { height: 8px; border-radius: 4px; overflow: hidden; background: var(--color-suave-2); } .avance > i { display: block; height: 100%; border-radius: 4px; background: var(--color-acento); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0ms linear; will-change: transform; }
+
+/* Fallo con salida: ilustración, qué pasó, qué hacer y el botón para hacerlo */
+.fallo { display: flex; align-items: center; gap: var(--e-4); } .fallo img { flex: none; width: 132px; height: 132px; } .fallo p { margin: var(--e-2) 0 var(--e-3); color: var(--color-texto-2); } .fallo .fila { flex-wrap: wrap; }
+
+/* Tarjeta de elección con ilustración */
+.eleccion { display: grid; gap: 2px; align-content: start; padding: var(--e-3); border-radius: var(--r-3); background: var(--color-suave); transition: background-color var(--mov-1); } .eleccion:hover { background: var(--color-suave-2); } .eleccion[aria-pressed=true] { background: var(--color-tinte); box-shadow: inset 0 0 0 2px var(--color-acento); }
+.eleccion img { width: 72px; height: 72px; margin-bottom: var(--e-1); } .eleccion b { font-size: var(--t-3); color: var(--color-titulo); } .eleccion span { font-size: var(--t-1); line-height: 1.4; color: var(--color-texto-2); }
+
+[data-tema=oscuro] :is(.eleccion, .vacio, #ayuda) img { padding: 5px; border-radius: var(--r-2); background: #dcefeb; }
+
+kbd { display: inline-block; min-width: 24px; padding: 1px 6px; border: 1px solid var(--color-control); border-bottom-width: 2px; border-radius: 6px; background: var(--color-suave); font: 600 var(--t-1)/1.5 var(--letra); text-align: center; }
+@media (prefers-reduced-motion: reduce) { *:not(.avance > i), ::before, ::after { transition: none !important; animation: none !important; } }

@@ -1,0 +1,4 @@
+// Tiempo real de la tarjeta gráfica por cuadro (ms). Sin la extensión devuelve null.
+export class Reloj { constructor(gl) { this.gl = gl; this.e = gl.getExtension('EXT_disjoint_timer_query_webgl2'); this.q = []; this.ms = null; this.n = 0; }
+  abre() { if (!this.e || this.act || this.n++ % 4 || this.q.length > 5) return; this.act = this.gl.createQuery(); this.gl.beginQuery(this.e.TIME_ELAPSED_EXT, this.act); }
+  cierra() { const g = this.gl; if (this.act) { g.endQuery(this.e.TIME_ELAPSED_EXT); this.q.push(this.act); this.act = null; } while (this.q.length && g.getQueryParameter(this.q[0], g.QUERY_RESULT_AVAILABLE)) { const k = this.q.shift(); if (!g.getParameter(this.e.GPU_DISJOINT_EXT)) { const v = g.getQueryParameter(k, g.QUERY_RESULT) / 1e6; this.ms = this.ms === null ? v : this.ms * .8 + v * .2; } g.deleteQuery(k); } } }
